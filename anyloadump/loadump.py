@@ -31,7 +31,6 @@ detect file is binary or not(text).
 may raise CharsetNotInferredError or FileNotFoundError
 """
 def _is_binary(file):
-    if not os.path.exists(file): raise FileNotFoundError(file)
     commands = ["file", "--mime", file]
     stdout = subprocess.run(commands, stdout=subprocess.PIPE, check=True).stdout.decode('utf-8')
     m = re.search("charset=(.*)", stdout)
