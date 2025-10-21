@@ -72,7 +72,6 @@ def loadump(dump_mode: DumpMode, *, obj=None, file=None, fmt = None, encoding=No
     if file is None:
         return _invoke(dump_mode=dump_mode, fmt=fmt)(**kwargs)
     else:
-        if not os.path.exists(file): raise FileNotFoundError
         mode = dump_mode.value + ("b" if _is_binary(file) else "")
         with codecs.open(file, mode=mode, encoding=encoding, errors=errors) as fp:
             return _invoke(dump_mode=dump_mode, file=file, fmt=fmt)(fp=fp, **kwargs)
