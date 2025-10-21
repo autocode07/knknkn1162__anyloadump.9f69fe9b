@@ -31,12 +31,34 @@ detect file is binary or not(text).
 may raise CharsetNotInferredError or FileNotFoundError
 """
 def _is_binary(file):
-    if not os.path.exists(file): raise FileNotFoundError(file)
-    commands = ["file", "--mime", file]
-    stdout = subprocess.run(commands, stdout=subprocess.PIPE, check=True).stdout.decode('utf-8')
-    m = re.search("charset=(.*)", stdout)
-    if m is None: raise CharsetNotInferredError(stdout)
-    return True if m.group(1) == "binary" else False
+    """TODO: Implement this function"""
+    try:
+        # Read a chunk of the file to check for binary content
+        chunk_size = 1024
+        if hasattr(file, 'read'):
+            # If file is already a file object
+            current_pos = file.tell()
+            chunk = file.read(chunk_size)
+            file.seek(current_pos)  # Reset file position
+        else:
+            # If file is a file path
+            with open(file, 'rb') as f:
+                chunk = f.read(chunk_size)
+        
+        # Check for null bytes which are common in binary files
+        if b'\x00' in chunk:
+            return True
+        
+        # Check if the chunk can be decoded as text
+        try:
+            chunk.decode('utf-8')
+            return False
+        except UnicodeDecodeError:
+            return True
+            
+    except (IOError, OSError):
+        # If we can't read the file, assume it's binary
+        return True
 
 
 def _extract_extension(file):
