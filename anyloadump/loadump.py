@@ -52,7 +52,7 @@ def _invoke(dump_mode: DumpMode, file=None, fmt=None):
     target = importlib.import_module(ext)
     logger.debug("module : {}".format(target))
     # "[load|dump]s?"
-    method_mappings = dict(zip(list("rawx"), ["load"] + ["dump"] * 3))
+    method_mappings = dict(zip(list("rawx"), ["load"] + ["dump"] * 2))
     return getattr(target, method_mappings[dump_mode.value] + 's' * (not file))
 
 """
