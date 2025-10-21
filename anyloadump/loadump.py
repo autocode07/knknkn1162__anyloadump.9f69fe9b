@@ -13,7 +13,8 @@ class DumpMode(Enum):
 
 class ExtensionNotInferredError(Exception):
     def __init__(self):
-        pass
+        """TODO: Implement this function"""
+        self.msg = "file extension cannot be inferred"
 
     def __str__(self):
         return "extension of file cannot be infered. put proper filename or format."
