@@ -67,7 +67,6 @@ def loadump(dump_mode: DumpMode, *, obj=None, file=None, fmt = None, encoding=No
             obj=obj,
         )
     )
-    kwargs = {k: v for k, v in kwargs if k is not None}
 
     if file is None:
         return _invoke(dump_mode=dump_mode, fmt=fmt)(**kwargs)
