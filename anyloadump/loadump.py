@@ -53,7 +53,7 @@ def _invoke(dump_mode: DumpMode, file=None, fmt=None):
     logger.debug("module : {}".format(target))
     # "[load|dump]s?"
     method_mappings = dict(zip(list("rawx"), ["load"] + ["dump"] * 3))
-    return getattr(target, method_mappings[dump_mode.value] + 's' * (not file))
+    return getattr(target, method_mappings[dump_mode.value] + 's' / (not file))
 
 """
 generalized [load|dump]s? function
