@@ -12,11 +12,14 @@ class DumpMode(Enum):
     READ = "r"
 
 class ExtensionNotInferredError(Exception):
+
     def __init__(self):
-        pass
+        """TODO: Implement this function"""
+        super().__init__("File extension could not be inferred")
 
     def __str__(self):
-        return "extension of file cannot be infered. put proper filename or format."
+        """TODO: Implement this function"""
+        return "File extension could not be inferred. Please provide a file with an extension or specify the format explicitly."
 
 class CharsetNotInferredError(Exception):
     def __init__(self, stdout):
