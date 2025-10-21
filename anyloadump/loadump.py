@@ -16,6 +16,7 @@ class ExtensionNotInferredError(Exception):
         pass
 
     def __str__(self):
+        """TODO: Implement this function"""
         return "extension of file cannot be infered. put proper filename or format."
 
 class CharsetNotInferredError(Exception):
